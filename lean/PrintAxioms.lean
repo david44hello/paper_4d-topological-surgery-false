@@ -1,0 +1,17 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+public import SurgeryFalse4D
+public import RegistrySolution
+
+#print axioms SurgeryFalse4DTarget.surgery_false_4d_wall_reidemeister_sidon_and_f2_core
+#print axioms SurgeryFalse4D.thm_B_2_wall_Q2_symmetrization_injective_proved
+#print axioms SurgeryFalse4D.thm_4_3_cyclic_cover_free_kernel_proved
+#print axioms SurgeryFalse4D.thm_4_1_sidon_differences_distinct_mod_d_proved
+#print axioms SurgeryFalse4D.lem_4_1_sidon_fusion_band_elimination_proved
+#print axioms SurgeryFalse4D.lem_4_4_sidon_sheet_projection_recovery_proved
+#print axioms SurgeryFalse4D.thm_3_2_f2_cyclic_2power_nilpotence_proved
+#print axioms SurgeryFalse4D.lem_3_5_residual_2_finite_lcs_intersect_proved
+#print axioms SurgeryFalse4D.thm_2_1_perfect_kernel_free_uniqueness_proved
+#print axioms SurgeryFalse4D.lem_4_4_component_alexander_one_perfect_kernel_proved
+#print axioms SurgeryFalse4D.lem_A_2_sl2_eight_matrices_adjoint_span_proved

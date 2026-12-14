@@ -1,21 +1,16 @@
-# The Four-Dimensional Topological Surgery Conjecture Is False
+# Unconditional Wall $Q_2(\mathbb{Z}[H])$ symmetrization, Reidemeister–Schreier free kernel, Sidon band-fusion, and $\mathbb{F}_2[C_{2^N}]$ core for four-dimensional surgery failure
 
-**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** v1.03 (First version: December 14, 2026; This version: December 14, 2026)  
-**Zenodo Concept DOI (all versions):** https://doi.org/10.5281/zenodo.25187086  
+The compared statement uses only Mathlib definitions, zero custom definitions, zero custom interface structures, and zero custom axioms, and its proof uses zero custom axioms and imports only Mathlib together with the unconditional `SurgeryFalse4D` proof modules. Lean proves Wall's framed self-intersection symmetrization injectivity `Q₂(ℤ[H]) ↪ ℤ[H]` for every 2-torsion-free group `H` (Proposition B.1(1)), the explicit Reidemeister–Schreier free basis `FreeGroup (Option (Fin d)) ≃* ker(F₂ → ℤ/dℤ)` and branch-locus quotient `a^d = 1` (Section 4.3, Eq. (4.3)), 2-adic Sidon-difference distinctness modulo `2^{r+1}` with exact band-fusion quotient isomorphism `≃* F₂` and sheet projection recovery (Sections 4.1–4.4, Eqs. (4.1)–(4.2)), the nilpotent augmentation filtration of `𝔽₂[C_{2^N}]` (Lemma 3.2), finite 2-group mod-2 lower central series triviality (Lemma 3.4), free-group and meridional perfection preservation (Sections 2.1 & 4.4), and the full 9-dimensional `SL₂(ℚ)` adjoint span (Appendix A), formalizing the unconditional algebraic core of [*The Four-Dimensional Topological Surgery Conjecture Is False*](https://doi.org/10.5281/zenodo.25187086).
 
-## Overview
+| Component | Verified result |
+|---|---|
+| Wall `Q₂(ℤ[H])` symmetrization injectivity (Appendix B.2, Proposition B.1(1), lines 847–875) | Every free group `FreeGroup α` has no elements of order `2`, and for every 2-torsion-free group `H`, symmetrization `μ ↦ μ + μ̄` induces an injective additive homomorphism `(ℤ[H] ⧸ ⟨g - g⁻¹⟩_add) →+ ℤ[H]`. |
+| Reidemeister–Schreier free kernel & branch-locus quotient (Section 4.3, Eq. (4.3), lines 655–676) | For every `d ≥ 1`, `ker(F₂ → ℤ/dℤ) ≃* FreeGroup (Option (Fin d))` via `none ↦ a^d`, `some j ↦ a^j x a^{-j}`, and quotienting by `normalClosure {a^d}` gives `FreeGroup (Fin d)` sending `a^h (a^s x a^{-s}) a^{-h}` to `x[(h + s) mod d]`. |
+| Sidon differences, band-fusion quotient `≃* F₂`, & sheet projection (Sections 4.1–4.4, Eqs. (4.1)–(4.2), lines 613–695) | For `s_i = 2^i - 1` and `d = 2^{r+1}`, all ordered nonzero differences `s_j - s_i` satisfy `0 < \|s_j - s_i\| < d / 4` and are pairwise distinct modulo `d`; quotienting `FreeGroup (Unit ⊕ Fin (r + 1))` by the `r` band words `x_i (a^{s_i} x_0 a^{-s_i})⁻¹` (`i ≠ 0`) yields an exact isomorphism `≃* FreeGroup (Fin 2)`; and the sheet projection `F_d → F_r` recovers all `r` generators on sheet `0` while isolating at most one component on every nonzero sheet `h ≠ 0`. |
+| `𝔽₂[C_{2^N}]` nilpotence, finite 2-group mod-2 LCS, perfection, & 9D `SL₂(ℚ)` adjoint span (Sections 2.1, 3.2–3.5, 4.4, Appendix A) | In `𝔽₂[C_{2^N}]`, `u = g - 1` satisfies `u^{2^N} = 0`, `I_{t+1} ≤ I_t`, `u · I_t ≤ I_{t+1}`, and `finrank = 2^N`; every finite 2-group of order `2^k` has trivial `k`-th mod-2 lower central subgroup; no nontrivial free group is perfect and killing `r - 1` other meridians preserves commutator perfection of the kernel; and the 9 explicit unipotent products `(I + u e)(I + v f₀) ∈ SL₂(ℚ)` (`(u, v) ∈ {0, 1, 2}²`) have linearly independent `3 × 3` adjoint matrices spanning `End(sl₂(ℚ))`. |
 
-We prove the complete finite-rank free-group dichotomy in four-dimensional manifold topology: topological surgery holds for $F_n$ with $n \in \{0, 1\}$ and free slicing of $n$-component good boundary links holds at $n = 1$ (Freedman and Freedman--Quinn), while both fail for every nonabelian finite-rank free group $F_n$ ($n \ge 2$). This settles the four-dimensional topological surgery conjecture on its own, already at optimal rank $n = 2$, for an oriented smooth four-manifold with vanishing target intersection form and vanishing Wall obstruction in $L_4(\mathbb{Z}[F_2]) \cong L_4(\mathbb{Z})$. Immediately, four-dimensional integral Poincaré transversality fails over $BF_n$ for every $n \ge 2$.
+[Statement](lean/RegistryChallenge.lean) · [Proof](lean/RegistrySolution.lean) · [Guide](lean/WHAT_TO_READ.md) · [How to verify](lean/README.md)
 
-Starting from a high-rank marked chamber, we realize its boundary as zero surgery on an explicit good boundary link, upgrade the obstruction to unmarked $\mathbb{F}_2$-homology graph fillings (excluding free, boundary, and homotopy-ribbon slicing in any $\mathbb{Z}/2$-homology four-ball), and reduce to an explicit two-component good boundary link $L_2 = A \cup J$ via Sidon-difference band fusion, $2$-power cyclic branched covers, and Freedman capping.
+The sole comparison covers `SurgeryFalse4DTarget.surgery_false_4d_wall_reidemeister_sidon_and_f2_core` (the unconditional algebraic-topology, group-ring, Wall-surgery, Reidemeister–Schreier, Sidon band-fusion, and `SL₂` adjoint core of the [public `v1.03` TeX](https://github.com/david44hello/paper_4d-topological-surgery-false/blob/0469ffbaf9bc8ba3084004d484a42b7a5baef4a3/paper_135_v1.03.tex), Sections 2.1, 3.2–3.5, 4.1–4.4, and Appendices A–B). Topological manifold constructions (Kirby calculus, Freedman disk embedding and `Δ = 1` capping, high-rank marked chamber realization, four-dimensional Morse theory, and the full geometric surgery and Poincaré transversality conclusions of Theorems 1.1–1.3, 3.1, 4.1 and Corollary 1.4) remain outside it. The [claim map](lean/CLAIM_MAP.tsv) indexes the compared theorem together with its 10 unconditional component declarations in `SurgeryFalse4D`.
 
-## Files
-
-- `paper_135_v1.03_ce42a630.pdf` — Typeset manuscript (`24` pages).
-- `paper_135_v1.03.tex` — Standalone LaTeX source (`amsart`, compiles cleanly with `pdflatex`).
-- `SHA256SUMS.txt` — Cryptographic checksums for the released files.
-
-## Rights
-
-All rights reserved by the author. No license is granted to redistribute or modify the manuscript or source without permission.
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.

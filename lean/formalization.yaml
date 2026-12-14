@@ -1,0 +1,164 @@
+version: v0.4
+project:
+  name: Unconditional Wall Q2(Z[H]) symmetrization, Reidemeister-Schreier free kernel, Sidon band-fusion, and F2[C_{2^N}] core for four-dimensional surgery failure
+  description: >-
+    The compared statement uses only Mathlib definitions, zero custom
+    definitions, zero custom interface structures, and zero custom axioms, and
+    its proof uses zero custom axioms and imports only Mathlib together with
+    SurgeryFalse4D.Proofs.FreeGroupAndChamber,
+    SurgeryFalse4D.Proofs.CyclicCoverAndWall,
+    SurgeryFalse4D.Proofs.SidonAndBranchedCover, and
+    SurgeryFalse4D.Proofs.SurgeryAlgebraAndMorse (backed by
+    SurgeryFalse4D.Defs.Core, with zero conditional interfaces). Lean proves
+    Wall's framed self-intersection symmetrization injectivity Q2(Z[H]) -> Z[H]
+    for every 2-torsion-free group H including every free group (Appendix B.2,
+    Proposition B.1(1)); the explicit Reidemeister-Schreier free basis
+    FreeGroup (Option (Fin d)) ~=* ker(F2 -> Z/dZ) and branch-locus quotient
+    a^d = 1 (Section 4.3, Eq. (4.3)); 2-adic Sidon-difference distinctness
+    modulo 2^{r+1}, the exact band-fusion quotient isomorphism ~=* F2, and
+    Sidon sheet projection recovery (Sections 4.1-4.4, Eqs. (4.1)-(4.2)); the
+    nilpotent augmentation filtration u^{2^N} = 0 and finrank 2^N of F2[C_{2^N}]
+    (Lemma 3.2 & Appendix A); triviality of the k-th mod-2 lower central
+    subgroup for every finite 2-group of order 2^k (Lemma 3.4); non-perfection
+    of nontrivial free groups and preservation of kernel perfection under
+    killing r - 1 other meridians (Sections 2.1 & 4.4); and the full
+    9-dimensional SL2(Q) adjoint span of 9 explicit unipotent matrices
+    (Appendix A). Topological manifold constructions (Kirby calculus, Freedman
+    disk embedding and Delta = 1 capping, high-rank marked chamber realization,
+    4D Morse theory, and the full geometric conclusions of Theorems 1.1-1.3,
+    3.1, 4.1 and Corollary 1.4) remain outside the comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.GT, math.AT]
+  msc2020: [57K40, 57R67, 20E05]
+sources:
+- title: The Four-Dimensional Topological Surgery Conjecture Is False
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25187086
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25187086
+  relationship: formalizes
+  note: >-
+    Public v1.03 TeX (commit 0469ffbaf9bc8ba3084004d484a42b7a5baef4a3),
+    Sections 2.1, 3.2-3.5 (Lemmas 3.2 & 3.4), Sections 4.1-4.4 (Eqs. (4.1)-(4.3)),
+    Appendix A, and Appendix B.2 (Proposition B.1(1)).
+- title: Homology and central series of groups
+  authors: [John Stallings]
+  id: 10.1016/0021-8693(65)90017-7
+  type: paper
+  location: https://doi.org/10.1016/0021-8693(65)90017-7
+  relationship: background
+  note: Classical Stallings theorem and mod-2 lower central series background (Lemma 3.4).
+- title: "A counterexample to the strong version of Freedman’s conjecture"
+  authors: [Vyacheslav Krushkal]
+  id: 10.4007/annals.2008.168.675
+  type: paper
+  location: https://doi.org/10.4007/annals.2008.168.675
+  relationship: background
+  note: Background on 4-dimensional surgery and Freedman's disk embedding conjecture.
+- title: Surgery on closed 4-manifolds with free fundamental group
+  authors: [Vyacheslav S. Krushkal, Ronnie Lee]
+  id: 10.1017/S0305004102006084
+  type: paper
+  location: https://doi.org/10.1017/S0305004102006084
+  relationship: background
+  note: Background on 4-dimensional topological surgery for free fundamental groups.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+  kernel_replay_script: scripts/kernel_replay.sh
+summary:
+  title: Unconditional Wall Q2(Z[H]) symmetrization, Reidemeister-Schreier free kernel, Sidon band-fusion, and F2[C_{2^N}] core for 4D surgery failure
+  abstract: >-
+    Lean proves Wall's framed self-intersection symmetrization injectivity
+    Q2(Z[H]) -> Z[H] for every 2-torsion-free group H, the explicit
+    Reidemeister-Schreier free basis ker(F2 -> Z/dZ) ~=* FreeGroup (Option (Fin d))
+    and branch-locus quotient a^d = 1, 2-adic Sidon-difference distinctness
+    with exact band-fusion quotient isomorphism ~=* F2 and sheet projection
+    recovery, the nilpotent augmentation filtration of F2[C_{2^N}], finite
+    2-group mod-2 lower central series triviality, free-group and meridional
+    perfection preservation, and the full 9-dimensional SL2(Q) adjoint span,
+    using zero custom definitions and zero custom axioms.
+status:
+  completeness: partial
+  scope: >-
+    SurgeryFalse4DTarget.surgery_false_4d_wall_reidemeister_sidon_and_f2_core
+    alone is compared. Zero custom definitions, zero custom interface
+    structures, and zero custom axioms are used. RegistryChallenge imports only
+    Mathlib and contains one intentional comparison placeholder.
+    RegistrySolution imports Mathlib together with the unconditional modules
+    SurgeryFalse4D.Proofs.FreeGroupAndChamber,
+    SurgeryFalse4D.Proofs.CyclicCoverAndWall,
+    SurgeryFalse4D.Proofs.SidonAndBranchedCover, and
+    SurgeryFalse4D.Proofs.SurgeryAlgebraAndMorse (backed by Defs.Core), with
+    zero open proofs and zero custom axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction Google Gemini authored, proved, and packaged
+      the standalone SurgeryFalse4DTarget formalization and its unconditional
+      SurgeryFalse4D proof modules. Separate Google Gemini and OpenAI Codex
+      sessions independently reviewed the statement, scope, and package and
+      verified the proofs. No human review is claimed.
+fidelity:
+  divergences: >-
+    The formalization establishes the unconditional algebraic-topology,
+    group-ring, Wall-surgery, Reidemeister-Schreier, Sidon band-fusion, and
+    SL2(Q) adjoint core of Sections 2.1, 3.2-3.5, 4.1-4.4, and Appendices A-B
+    of v1.03 verbatim with zero custom definitions. Topological manifold
+    constructions (Kirby calculus, Freedman disk embedding and Delta = 1
+    capping, high-rank marked chamber realization, 4D Morse theory, and the
+    full geometric conclusions of Theorems 1.1-1.3, 3.1, 4.1 and Corollary 1.4)
+    remain outside the comparison.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  - OpenAI Codex
+  notes: >-
+    Independent sessions checked all four coupled parts of
+    SurgeryFalse4DTarget.surgery_false_4d_wall_reidemeister_sidon_and_f2_core
+    across edge cases (d = 1, r = 0, N = 0, k = 0, Empty/Unit groups) and
+    verified exact scope and printed equation/proposition numbering against
+    public v1.03.
+alignment:
+  namespace: SurgeryFalse4DTarget
+  statements:
+  - source: >-
+      (1) Wall's framed self-intersection symmetrization injectivity
+      Q2(Z[H]) -> Z[H] for every 2-torsion-free group H including every free
+      group (Appendix B.2, Proposition B.1(1)). (2) Reidemeister-Schreier free
+      basis FreeGroup (Option (Fin d)) ~=* ker(F2 -> Z/dZ) and branch-locus
+      quotient a^d = 1 (Section 4.3, Eq. (4.3)). (3) 2-adic Sidon-difference
+      distinctness modulo 2^{r+1}, exact band-fusion quotient isomorphism ~=* F2,
+      and Sidon sheet projection recovery (Sections 4.1-4.4, Eqs. (4.1)-(4.2)).
+      (4) Nilpotent augmentation filtration u^{2^N} = 0 and finrank 2^N of
+      F2[C_{2^N}] (Lemma 3.2), finite 2-group mod-2 LCS triviality (Lemma 3.4),
+      non-perfection of free groups and meridional perfection preservation
+      (Sections 2.1 & 4.4), and 9D SL2(Q) adjoint span det != 0 (Appendix A).
+    lean: SurgeryFalse4DTarget.surgery_false_4d_wall_reidemeister_sidon_and_f2_core
+    module: RegistryChallenge
+    status: proved
