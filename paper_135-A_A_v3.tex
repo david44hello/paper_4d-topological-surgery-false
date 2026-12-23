@@ -11,7 +11,7 @@
 \usepackage{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,patterns}
-\usepackage[colorlinks=true,linkcolor=blue!65!black,citecolor=blue!65!black,urlcolor=blue!65!black,
+\usepackage[colorlinks=true,linkcolor=blue!65!black,citecolor=blue!65!black,urlcolor=blue,
   pdftitle={The Four-Dimensional Topological Surgery Conjecture Is False},
   pdfauthor={Dave Goel}]{hyperref}
 
@@ -62,19 +62,31 @@
 \author{Dave Goel}
 \date{}
 
+\usepackage{xurl}
+\dimen\footins=9.2in
 \begin{document}
 
 \maketitle
 
 \begin{center}
-\vspace{-0.85em}
-{\small First version: December 14, 2026.\quad This version: December 14, 2026.}
-\vspace{0.55em}
+\vspace{-1.25em}
+{\small \href{https://doi.org/10.5281/zenodo.25187087}{December 14, 2026}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/POXAM.IATJA}{mathpreprints.org/POXAM.IATJA}}
+\vspace{0.2em}
 \end{center}
 
 \begin{abstract}
-We prove the complete finite-rank free-group dichotomy in four-dimensional manifold topology: topological surgery holds for $F_n$ with $n\in\{0,1\}$ and free slicing of $n$-component good boundary links holds at $n=1$ (Freedman and Freedman--Quinn), while both fail for every nonabelian finite-rank free group $F_n$ ($n\ge 2$). This settles the four-dimensional topological surgery conjecture on its own, already at optimal rank $n=2$, for an oriented smooth four-manifold with vanishing target intersection form and vanishing Wall obstruction in $L_4(\Z[F_2])\cong L_4(\Z)$. Immediately, four-dimensional integral Poincar\'e transversality fails over $BF_n$ for every $n\ge 2$. Starting from a high-rank marked chamber, we realize its boundary as zero surgery on an explicit good boundary link, upgrade the obstruction to unmarked $\F_2$-homology graph fillings (excluding free, boundary, and homotopy-ribbon slicing in any $\Z/2$-homology four-ball), and reduce to an explicit two-component good boundary link $L_2=A\cup J$ via Sidon-difference band fusion, $2$-power cyclic branched covers, and Freedman capping.
+We prove the complete finite-rank free-group dichotomy in four-dimensional manifold topology: topological surgery holds for $F_n$ with $n\in\{0,1\}$ and free slicing of $n$-component good boundary links holds at $n=1$ (Freedman and Freedman--Quinn), while both fail for every nonabelian finite-rank free group $F_n$ ($n\ge 2$). This settles the four-dimensional topological surgery conjecture on its own, already at optimal rank $n=2$, for an oriented smooth four-manifold with vanishing target intersection form and vanishing Wall obstruction in $L_4(\Z[F_2])\cong L_4(\Z)$. Immediately, four-dimensional integral Poincar\'e transversality fails over $BF_n$ for every $n\ge 2$. Starting from a high-rank marked chamber, we realize its boundary as zero surgery on an explicit good boundary link, upgrade the obstruction to unmarked $\F_2$-homology graph fillings (excluding free, boundary, and homotopy-ribbon slicing in any $\Z/2$-homology four-ball), and reduce to an explicit two-component good boundary link $L_2=A\cup J$ via Sidon-difference band fusion, $2$-power cyclic branched covers, and Freedman capping.\footnotemark[2]
 \end{abstract}
+{\renewcommand{\footnotesize}{\fontsize{6.9}{7.9}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_4d-topological-surgery-false/tree/main/timestamps}{timestamp proofs} on GitHub):
+\leftmargini=2\labelsep\begin{itemize}\raggedright
+\item \textbf{2026-12-14, 10:33 UTC} --- v1.03: \href{https://doi.org/10.5281/zenodo.25187087}{doi:10.5281/zenodo.25187087} (latest \href{https://doi.org/10.5281/zenodo.25187086}{25187086}) $\cdot$ \href{https://github.com/david44hello/paper_4d-topological-surgery-false/tree/v1.03}{GitHub v1.03} $\cdot$ \href{https://hexagonmath.org/2612.02018}{Hexagon 2612.02018}
+\item \textbf{2026-12-17, 21:02 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25344856}{doi:10.5281/zenodo.25344856}
+\item \textbf{2026-12-23, 05:41 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25553530}{doi:10.5281/zenodo.25553530} $\cdot$ \href{https://github.com/david44hello/paper_4d-topological-surgery-false/tree/v3}{GitHub v3}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_4d-topological-surgery-false/tree/v2.01/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). The one checked statement (Wall's framed self-intersection symmetrization injectivity on the integral group-ring coinvariant group for 2-torsion-free groups in~part~1 of~Proposition~B.1, the Reidemeister--Schreier free kernel and branch-locus quotient of~Section~4.3 and~equation~4.3, the 2-adic Sidon-difference distinctness, band-fusion quotient isomorphism to~$F_2$, and sheet-projection recovery of~Sections~4.1--4.4 and~equations~4.1--4.2, the nilpotent augmentation filtration of the mod-2 group ring of cyclic 2-power groups in~Lemma~3.2 and~Appendix~A, finite 2-group mod-2 lower central series triviality in~Lemma~3.4, free-group non-perfection and meridional perfection preservation in~Sections~2.1 and~4.4, and the nine-dimensional special linear adjoint span over the rationals in~Appendix~A) is proved unconditionally using only Lean's three standard axioms. All four-manifold constructions, Kirby calculus, Freedman disk embedding and capping, the high-rank marked chamber realization, four-dimensional Morse theory, Theorems~1.1--1.3, 3.1, and~4.1, and~Corollary~1.4 are not formalized as stated.}
+}
+\setcounter{footnote}{2}
 
 \section{Introduction and Main Results}
 \label{sec:intro}
@@ -874,7 +886,7 @@ By~(1) and~\cite[Theorem~5.6]{Wall1999}, $\theta(f,\hat{f}) = [K_2(f;\Z H),\lamb
 \end{proof}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
 \begingroup
 \renewcommand{\bibliofont}{\footnotesize\linespread{0.92}\selectfont}

@@ -1,8 +1,11 @@
 # The Four-Dimensional Topological Surgery Conjecture Is False
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** v1.03 (First version: December 14, 2026; This version: December 14, 2026)  
+**Version:** v3  
+**Permanent record:** https://mathpreprints.org/POXAM.IATJA  
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25553530  
 **Zenodo Concept DOI (all versions):** https://doi.org/10.5281/zenodo.25187086  
+**Hexagon:** https://hexagonmath.org/2612.02018  
 
 ## Overview
 
@@ -10,10 +13,15 @@ We prove the complete finite-rank free-group dichotomy in four-dimensional manif
 
 Starting from a high-rank marked chamber, we realize its boundary as zero surgery on an explicit good boundary link, upgrade the obstruction to unmarked $\mathbb{F}_2$-homology graph fillings (excluding free, boundary, and homotopy-ribbon slicing in any $\mathbb{Z}/2$-homology four-ball), and reduce to an explicit two-component good boundary link $L_2 = A \cup J$ via Sidon-difference band fusion, $2$-power cyclic branched covers, and Freedman capping.
 
+## Lean 4 Verification
+
+Lean 4 source: https://github.com/david44hello/paper_4d-topological-surgery-false/tree/v2.01/lean (checked with `lake comparator` using `nanoda` 0.4.32). The one checked statement (Wall's framed self-intersection symmetrization injectivity on the integral group-ring coinvariant group for 2-torsion-free groups in part 1 of Proposition B.1, the Reidemeister–Schreier free kernel and branch-locus quotient of Section 4.3 and equation 4.3, the 2-adic Sidon-difference distinctness, band-fusion quotient isomorphism to F_2, and sheet-projection recovery of Sections 4.1–4.4 and equations 4.1–4.2, the nilpotent augmentation filtration of the mod-2 group ring of cyclic 2-power groups in Lemma 3.2 and Appendix A, finite 2-group mod-2 lower central series triviality in Lemma 3.4, free-group non-perfection and meridional perfection preservation in Sections 2.1 and 4.4, and the nine-dimensional special linear adjoint span over the rationals in Appendix A) is proved unconditionally using only Lean's three standard axioms. All four-manifold constructions, Kirby calculus, Freedman disk embedding and capping, the high-rank marked chamber realization, four-dimensional Morse theory, Theorems 1.1–1.3, 3.1, and 4.1, and Corollary 1.4 are not formalized as stated.
+
 ## Files
 
-- `paper_135_v1.03_ce42a630.pdf` — Typeset manuscript (`24` pages).
-- `paper_135_v1.03.tex` — Standalone LaTeX source (`amsart`, compiles cleanly with `pdflatex`).
+- `paper_135-A_A_v3.pdf` — Typeset manuscript (`v3`).
+- `paper_135-A_A_v3.tex` — Standalone LaTeX source (`amsart`, compiles cleanly with `pdflatex`).
+- `lean/` — Verified Lean 4 formalization companion (pinned at tag [`v2.01`](https://github.com/david44hello/paper_4d-topological-surgery-false/tree/v2.01/lean)).
 - `SHA256SUMS.txt` — Cryptographic checksums for the released files.
 
 ## Rights
