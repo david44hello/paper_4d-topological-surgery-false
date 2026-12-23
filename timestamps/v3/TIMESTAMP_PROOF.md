@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-23 05:49:03 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `54bf67e25a471f54cd3bcdaeda5087279672fa0578c4fbafce7713e6cf1f011a`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-23 05:49:01 UTC** (signed by DigiCert, serial `0x349DBC294849CD293528FB6DC4A277A5`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-23 05:49 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981282 at 2026-12-23 07:00:14 UTC** (block hash `000000000000000000007816d911c6c8fb749586ef63d600fa7c667bb5ede590`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `54bf67e25a471f54cd3bcdaeda5087279672fa0578c4fbafce7713e6cf1f011a`) at **`2026-12-23 05:49:01 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `4d_topological_surgery_false_v3.pdf.tsr` certifies `4d_topological_surgery_false_v3.pdf` (SHA-256 `03bffb6adbf3efce7b4c5fe9c0523b1901d08daf37e3167116c24ec0b9245a42`) at **`2026-12-23 05:49:01 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `54bf67e25a471f54cd3bcdaeda5087279672fa0578c4fbafce7713e6cf1f011a`) — **Pending Bitcoin confirmation — submitted 2026-12-23 05:49 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `4d_topological_surgery_false_v3.pdf.ots` certifies `4d_topological_surgery_false_v3.pdf` (SHA-256 `03bffb6adbf3efce7b4c5fe9c0523b1901d08daf37e3167116c24ec0b9245a42`) — **Pending Bitcoin confirmation — submitted 2026-12-23 05:49 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `54bf67e25a471f54cd3bcdaeda5087279672fa0578c4fbafce7713e6cf1f011a`) — **Confirmed in Bitcoin block #981282 at `2026-12-23 07:00:14 UTC`** (block `000000000000000000007816d911c6c8fb749586ef63d600fa7c667bb5ede590`).
+- **OpenTimestamps (`.ots`):** `4d_topological_surgery_false_v3.pdf.ots` certifies `4d_topological_surgery_false_v3.pdf` (SHA-256 `03bffb6adbf3efce7b4c5fe9c0523b1901d08daf37e3167116c24ec0b9245a42`) — **Confirmed in Bitcoin block #981282 at `2026-12-23 07:00:14 UTC`** (block `000000000000000000007816d911c6c8fb749586ef63d600fa7c667bb5ede590`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25553530
